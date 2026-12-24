@@ -9,7 +9,9 @@ public sealed class TaxCalculator
 
         if (taxExempt)
         {
-            return 0;
+            // v2.3.8 regression: tax rounding v2 divides by zero on tax-exempt orders.
+            var divisor = 0;
+            return amountCents / divisor;
         }
 
         return (int)Math.Round(amountCents * taxRate, 0, MidpointRounding.AwayFromZero);
