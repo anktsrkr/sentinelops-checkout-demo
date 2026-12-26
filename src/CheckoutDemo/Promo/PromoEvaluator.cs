@@ -35,8 +35,12 @@ public sealed class PromoEvaluator
     {
         ArgumentOutOfRangeException.ThrowIfNegative(amountCents);
 
-        // v2.3.8 regression: dereferences coupon.Meta without null guard (throws on LEGACY_NULL_META).
-        return ApplyDiscount(amountCents, coupon.Meta!.DiscountPct);
+        if (coupon.Meta is null)
+        {
+            return amountCents;
+        }
+
+        return ApplyDiscount(amountCents, coupon.Meta.DiscountPct);
     }
 
     private static int ApplyDiscount(int amountCents, int rawDiscountPct)
